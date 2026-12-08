@@ -1,0 +1,6 @@
+{
+  "name": "MediMate AI",
+  "description": "Patient medication tracker, AI-assisted doctor visit preparation, and clinician history portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediMate AI — Medication Tracker & Doctor Visit Prep</title>
+    <meta name="description" content="Patient medication tracker, AI-assisted doctor visit preparation, and clinician history portal." />
+    <meta property="og:title" content="MediMate AI — Medication Tracker & Doctor Visit Prep" />
+    <meta property="og:description" content="Patient medication tracker, AI-assisted doctor visit preparation, and clinician history portal." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = window.localStorage.getItem('medimate_theme_v1');
+          if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('root').innerHTML =
+          '<div style="min-height:100vh;background:#eff7f9;color:#0f2438;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;">' +
+          '<div style="max-width:560px;background:#ffffff;border:1px solid #a7e2d6;border-radius:16px;padding:28px;line-height:1.6;">' +
+          '<h1 style="margin:0 0 10px;font-size:20px;color:#0f2438;">MediMate AI must run through the local server</h1>' +
+          '<p style="margin:0 0 14px;color:#35536d;font-size:14px;">Opening <code>index.html</code> directly from a folder (<code>file://</code>) cannot run TypeScript/React modules or the Gemini API backend.</p>' +
+          '<ol style="margin:0 0 14px;padding-left:20px;color:#0f2438;font-size:14px;">' +
+          '<li>Extract the downloaded ZIP into a folder and open a terminal inside that folder.</li>' +
+          '<li>Install Node.js (v18+) if you do not have it yet.</li>' +
+          '<li>Run <code>npm install</code>, add your <code>GEMINI_API_KEY</code> in a <code>.env</code> file, and run <code>npm run dev</code>.</li>' +
+          '<li>Open <strong>http://localhost:3000</strong> in your browser.</li>' +
+          '</ol>' +
+          '</div></div>';
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

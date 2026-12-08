@@ -1,0 +1,450 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient profile and personal care details stored under the patient document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique patient identifier matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Patient full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "Patient contact email.",
+          "maxLength": 160
+        },
+        "age": {
+          "type": "integer",
+          "description": "Patient age in years."
+        },
+        "gender": {
+          "type": "string",
+          "description": "Patient gender or biological sex preference.",
+          "maxLength": 40
+        },
+        "city": {
+          "type": "string",
+          "description": "Patient city or neighborhood for nearby clinic referrals.",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional patient or emergency contact phone.",
+          "maxLength": 40
+        },
+        "primaryDoctor": {
+          "type": "string",
+          "description": "Primary clinician name.",
+          "maxLength": 120
+        },
+        "careSummary": {
+          "type": "string",
+          "description": "Patient-entered personal health context, allergies, or care notes.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "age", "gender", "city", "phone", "primaryDoctor", "careSummary", "createdAt", "updatedAt"]
+    },
+    "Medicine": {
+      "title": "Medicine",
+      "description": "Prescribed medication schedule entry.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dosage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "slot": {
+          "type": "string",
+          "enum": ["Morning", "Afternoon", "Evening", "Bedtime"]
+        },
+        "scheduledTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["patientId", "name", "dosage", "slot", "scheduledTime", "instructions", "active", "createdAt", "updatedAt"]
+    },
+    "MedicineLog": {
+      "title": "MedicineLog",
+      "description": "Daily taken or missed log for a prescribed medicine.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "medicineId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "medicineName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dosage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "slot": {
+          "type": "string",
+          "enum": ["Morning", "Afternoon", "Evening", "Bedtime"]
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["taken", "missed"]
+        },
+        "loggedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["patientId", "medicineId", "medicineName", "dosage", "slot", "date", "status", "loggedAt"]
+    },
+    "SymptomReport": {
+      "title": "SymptomReport",
+      "description": "Patient symptom intake, risk assessment, specialist referrals, and AI doctor preparation report.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "symptoms": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1500
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["Mild", "Moderate", "Severe"]
+        },
+        "additionalDetails": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "symptomSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["Low Risk", "Moderate Risk", "High Risk", "Emergency Risk"]
+        },
+        "riskRationale": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "recommendedSpecialist": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "recommendedAppointmentWindow": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "referralSuggestions": {
+          "type": "array"
+        },
+        "missingInformation": {
+          "type": "array"
+        },
+        "uncertainDetails": {
+          "type": "array"
+        },
+        "doctorQuestions": {
+          "type": "array"
+        },
+        "urgentWarningSigns": {
+          "type": "array"
+        },
+        "urgencyLevel": {
+          "type": "string",
+          "enum": ["routine", "prompt", "urgent"]
+        },
+        "safetyDisclaimer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientId",
+        "symptoms",
+        "duration",
+        "severity",
+        "additionalDetails",
+        "date",
+        "symptomSummary",
+        "riskLevel",
+        "riskRationale",
+        "recommendedSpecialist",
+        "recommendedAppointmentWindow",
+        "referralSuggestions",
+        "missingInformation",
+        "uncertainDetails",
+        "doctorQuestions",
+        "urgentWarningSigns",
+        "urgencyLevel",
+        "safetyDisclaimer",
+        "createdAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Tracked medical or hospital visit scheduled according to symptom risk level.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hospitalOrClinic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "specialistType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["Low Risk", "Moderate Risk", "High Risk", "Emergency Risk"]
+        },
+        "appointmentDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "appointmentTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Scheduled", "Approved", "Rescheduled", "Urgent Pending", "Completed", "Cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "relatedReportId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientId",
+        "hospitalOrClinic",
+        "specialistType",
+        "riskLevel",
+        "appointmentDate",
+        "appointmentTime",
+        "status",
+        "notes",
+        "relatedReportId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoctorSuggestion": {
+      "title": "DoctorSuggestion",
+      "description": "Clinician-authored care guidance and visit follow-up notes for a patient.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "suggestionText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500
+        },
+        "nextSteps": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "followUpWindow": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "doctorEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "relatedReportId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientId",
+        "title",
+        "suggestionText",
+        "nextSteps",
+        "followUpWindow",
+        "doctorName",
+        "doctorEmail",
+        "relatedReportId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified doctor/admin access registry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Patient profile and personal details."
+    },
+    "/patients/{patientId}/medicines/{medicineId}": {
+      "schema": { "$ref": "#/entities/Medicine" },
+      "description": "Prescribed medications for a patient."
+    },
+    "/patients/{patientId}/medicineLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MedicineLog" },
+      "description": "Daily taken/missed medication logs for a patient."
+    },
+    "/patients/{patientId}/symptomReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SymptomReport" },
+      "description": "Patient symptom reports, risk levels, referrals, and AI doctor preparation."
+    },
+    "/patients/{patientId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Medical appointments tracked according to symptom risk level."
+    },
+    "/patients/{patientId}/doctorSuggestions/{suggestionId}": {
+      "schema": { "$ref": "#/entities/DoctorSuggestion" },
+      "description": "Doctor-authored suggestions and follow-up guidance for a patient."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized doctor/admin records."
+    }
+  }
+}
